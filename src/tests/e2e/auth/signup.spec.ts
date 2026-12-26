@@ -579,6 +579,39 @@ test.describe('Signup page', (): void => {
 		});
 	});
 
+	test('should send a signup request without a last name if it was not filled', async ({
+		page,
+	}): Promise<void> => {
+		const button: Locator = page.getByRole('button', { name: 'Create Account', exact: true });
+
+		await fillField(page, 'first-name', validRequestData.firstName);
+		await fillField(page, 'nickname', validRequestData.nickname);
+		await fillField(page, 'email', validRequestData.email);
+		await fillField(page, 'password', validRequestData.password);
+		await fillField(page, 'password-confirmation', validRequestData.passwordConfirmation);
+
+		await mockSignupSuccessfulResponse(page);
+
+		const signupRequestPromise: Promise<Request> = page.waitForRequest(
+			(request: Request): boolean => {
+				return request.url().endsWith(`/${ApiEndpoint.SIGNUP}`);
+			},
+		);
+
+		await button.click();
+
+		const signupRequest = await signupRequestPromise;
+
+		expect(signupRequest.method()).toBe('POST');
+		expect(signupRequest.postDataJSON()).toEqual({
+			firstName: validRequestData.firstName,
+			nickname: validRequestData.nickname,
+			email: validRequestData.email,
+			password: validRequestData.password,
+			passwordConfirmation: validRequestData.passwordConfirmation,
+		});
+	});
+
 	test('should set field specific errors from API if request failed', async ({
 		page,
 	}): Promise<void> => {
