@@ -188,8 +188,12 @@ export class SignupForm implements OnInit {
 
 		try {
 			const signupFormValue = this.signupForm.getRawValue();
+			const signupData: AuthTypes.IAuthRequest = {
+				...signupFormValue,
+				lastName: signupFormValue.lastName ? signupFormValue.lastName : undefined,
+			};
 
-			await this._authService.signup(signupFormValue);
+			await this._authService.signup(signupData);
 
 			this._store.dispatch(setSignupEmail({ signupEmail: signupFormValue.email }));
 

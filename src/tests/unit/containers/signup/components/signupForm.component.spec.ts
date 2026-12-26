@@ -1344,6 +1344,39 @@ describe('Signup form component', (): void => {
 		expect(authService.signup).toHaveBeenNthCalledWith(1, signupData);
 	});
 
+	it('should omit last name value from the signup request of it is empty', async (): Promise<void> => {
+		const fixture = MockRender(SignupForm);
+
+		const authService: AuthService = ngMocks.get(AuthService);
+		const formDebugElement: MockedDebugElement<HTMLFormElement> = ngMocks.find<HTMLFormElement>(
+			fixture.point,
+			'[data-testid="signup-form"]',
+		);
+		const formGroupDirective: FormGroupDirective = ngMocks.get(
+			formDebugElement,
+			FormGroupDirective,
+		);
+
+		const formElement: HTMLFormElement = formDebugElement.nativeElement;
+		const signupFormGroup: FormGroup = formGroupDirective.control;
+
+		const submitEvent = new SubmitEvent('submit');
+
+		jest.spyOn(authService, 'signup');
+
+		const signupFormData = { ...signupData };
+		signupFormData.lastName = '';
+
+		signupFormGroup.setValue(signupFormData);
+		formElement.dispatchEvent(submitEvent);
+
+		expect(authService.signup).toHaveBeenCalledTimes(1);
+		expect(authService.signup).toHaveBeenNthCalledWith(1, {
+			...signupFormData,
+			lastName: undefined,
+		});
+	});
+
 	it('should set user signup email to store on successful form submit', async () => {
 		const fixture = MockRender(SignupForm);
 
