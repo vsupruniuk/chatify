@@ -1,4 +1,10 @@
-import { FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule } from '@angular/forms';
+import {
+	FormBuilder,
+	FormControl,
+	FormGroup,
+	FormGroupDirective,
+	ReactiveFormsModule,
+} from '@angular/forms';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
@@ -31,6 +37,7 @@ describe('Signup form component', (): void => {
 			.mock(HotToastService)
 			.mock(Router)
 			.keep(ReactiveFormsModule)
+			.keep(FormBuilder)
 			.provide(provideMockStore({}));
 	});
 

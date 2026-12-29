@@ -13,15 +13,21 @@
 		"no-unknown-animations": true,
 		"selector-max-compound-selectors": 3,
 		"selector-max-specificity": "1,2,0",
-
-		"@stylistic/indentation": 2,
-		"@stylistic/declaration-block-trailing-semicolon": "always",
-		"@stylistic/block-opening-brace-space-before": "always",
-		"@stylistic/block-closing-brace-newline-after": "always",
-		"@stylistic/declaration-colon-space-after": "always",
-		"@stylistic/declaration-colon-space-before": "never",
-		"@stylistic/selector-list-comma-newline-after": "always",
-
 		"scss/dollar-variable-empty-line-before": null
-	}
+	},
+	"overrides": [
+		{
+			"files": ["**/*.scss"],
+			"customSyntax": "postcss-scss",
+			"rules": {
+				"@stylistic/scss/indentation": 2,
+				"@stylistic/scss/declaration-block-trailing-semicolon": "always",
+				"@stylistic/scss/block-opening-brace-space-before": "always",
+				"@stylistic/scss/block-closing-brace-newline-after": "always",
+				"@stylistic/scss/declaration-colon-space-after": "always",
+				"@stylistic/scss/declaration-colon-space-before": "never",
+				"@stylistic/scss/selector-list-comma-newline-after": "always"
+			}
+		}
+	]
 }
